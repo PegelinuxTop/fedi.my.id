@@ -33,6 +33,10 @@ export function normalizeStatus(
     ...status,
 
     account: status.account.id,
+    reactions: status.reactions.map(({ account, ...reaction }) => ({
+      ...reaction,
+      account: account?.id,
+    })),
     media_attachments: [],
     poll: status.poll?.id,
     reblog: status.reblog?.id,

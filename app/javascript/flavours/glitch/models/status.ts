@@ -29,6 +29,7 @@ import type {
 } from '@/flavours/glitch/api_types/statuses';
 
 import type { AccountShapeFull } from './account';
+import type { StatusReaction } from './reaction';
 
 export type { StatusVisibility } from '@/flavours/glitch/api_types/statuses';
 
@@ -82,6 +83,8 @@ export interface StatusShape {
   favourites_count: number;
   quote_approval: ApiQuotePolicyJSON | null;
   quotes_count: number;
+  reactions?: StatusReaction[];
+  reactions_count?: number;
   reblogged: boolean;
   reblogs_count: number;
   replies_count: number;

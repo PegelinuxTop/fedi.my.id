@@ -137,6 +137,8 @@ export const statusFactoryAPI: FactoryFunction<ApiStatusJSON> = ({
   reblogs_count: 0,
   quotes_count: 0,
   favourites_count: 0,
+  reactions: [],
+  reactions_count: 0,
   account: accountFactoryAPI(),
   media_attachments: [],
   mentions: [],
