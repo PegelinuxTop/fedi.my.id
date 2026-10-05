@@ -18,7 +18,8 @@ import type { EmojiData, EmojiSkin } from 'emoji-mart';
 
 import { emojiUse } from '@/flavours/glitch/actions/emojis';
 import { changeSetting } from '@/flavours/glitch/actions/settings';
-import { IconButton } from '@/flavours/glitch/components/button';
+import { AnimatedNumber } from '@/flavours/glitch/components/animated_number';
+import { Button, IconButton } from '@/flavours/glitch/components/button';
 import { CircularProgress } from '@/flavours/glitch/components/circular_progress';
 import {
   PER_LINE,
@@ -68,31 +69,52 @@ export const EmojiPickerButton: React.FC<{
   placement?: Placement;
   className?: string;
   size?: React.ComponentProps<typeof IconButton>['size'];
+  counter?: number;
 }> = ({
   onPick,
   disabled,
   placement = 'top-start',
   className,
   size = 'sm',
+  counter,
 }) => {
+  const intl = useIntl();
   const [open, { onToggle, onFalse }] = useToggle();
   const [target, setTarget] = useState<HTMLButtonElement | null>(null);
 
   return (
     <>
-      <IconButton
-        size={size}
-        icon={SmileyIcon}
-        ref={setTarget}
-        onClick={onToggle}
-        aria-expanded={open}
-        className={className}
-      >
-        <FormattedMessage
-          id='emoji_button.label'
-          defaultMessage='Insert emoji'
-        />
-      </IconButton>
+      {counter === undefined ? (
+        <IconButton
+          size={size}
+          icon={SmileyIcon}
+          ref={setTarget}
+          onClick={onToggle}
+          aria-expanded={open}
+          className={className}
+        >
+          <FormattedMessage
+            id='emoji_button.label'
+            defaultMessage='Insert emoji'
+          />
+        </IconButton>
+      ) : (
+        <Button
+          size={size}
+          variant='ghost'
+          leadingIcon={SmileyIcon}
+          ref={setTarget}
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-label={intl.formatMessage({
+            id: 'emoji_button.label',
+            defaultMessage: 'Insert emoji',
+          })}
+          className={className}
+        >
+          <AnimatedNumber value={counter} />
+        </Button>
+      )}
 
       <Popover
         isOpen={open}
