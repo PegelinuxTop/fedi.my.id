@@ -9,6 +9,7 @@ import { fetchLists } from '@/flavours/glitch/actions/lists';
 import { fetchFollowedHashtags } from '@/flavours/glitch/actions/tags_typed';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import {
+  bubbleLiveFeedAccess,
   localLiveFeedAccess,
   remoteLiveFeedAccess,
 } from '@/flavours/glitch/initial_state';
@@ -98,20 +99,31 @@ export function usePublicFeedsLink() {
     permissions,
     localLiveFeedAccess,
   );
+  const canViewBubbleFeed = canViewFeed(
+    signedIn,
+    permissions,
+    bubbleLiveFeedAccess,
+  );
   const canViewRemoteFeed = canViewFeed(
     signedIn,
     permissions,
     remoteLiveFeedAccess,
   );
 
-  if (!canViewLocalFeed && !canViewRemoteFeed) {
+  if (!canViewLocalFeed && !canViewBubbleFeed && !canViewRemoteFeed) {
     return null;
   }
 
-  const canViewOnlyOneFeed = canViewLocalFeed !== canViewRemoteFeed;
+  const canViewOnlyOneFeed =
+    [canViewLocalFeed, canViewBubbleFeed, canViewRemoteFeed].filter(Boolean)
+      .length === 1;
 
   return {
-    link: canViewLocalFeed ? '/public/local' : '/public/remote',
+    link: canViewLocalFeed
+      ? '/public/local'
+      : canViewBubbleFeed
+        ? '/public/bubble'
+        : '/public/remote',
     icon: FediIcon,
     isActive: isFediverseFeedsLinkActive,
     label: canViewOnlyOneFeed ? (
