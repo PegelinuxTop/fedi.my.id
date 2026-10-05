@@ -17,10 +17,10 @@ import {
   dismissNotificationRequests,
 } from 'flavours/glitch/actions/notification_requests';
 import { CheckBox } from 'flavours/glitch/components/check_box';
+import { Dropdown } from 'flavours/glitch/components/dropdown_menu';
 import { Column } from '@/flavours/glitch/components/column';
 import { Icon } from 'flavours/glitch/components/icon';
 import ScrollableList from 'flavours/glitch/components/scrollable_list';
-import { Dropdown } from 'flavours/glitch/components/dropdown_menu';
 
 import { NotificationRequest } from './components/notification_request';
 import { ColumnHeader, ColumnHeaderButton } from '@/flavours/glitch/components/column_header';
