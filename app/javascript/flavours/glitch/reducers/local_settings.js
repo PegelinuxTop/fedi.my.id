@@ -6,8 +6,10 @@ import { LOCAL_SETTING_CHANGE, LOCAL_SETTING_DELETE } from 'flavours/glitch/acti
 import { STORE_HYDRATE } from 'flavours/glitch/actions/store';
 
 const initialState = ImmutableMap({
+  zoom_emojis_on_hover: true,
   confirm_boost_missing_media_description: false,
   confirm_before_clearing_draft: true,
+  mention_reblogger: false,
   prepend_cw_re: true,
   preselect_on_reply: true,
   inline_preview_cards: true,
