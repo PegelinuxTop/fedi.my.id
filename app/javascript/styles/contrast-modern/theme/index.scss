@@ -1,0 +1,15 @@
+@use './base' as base;
+@use './dark' as dark;
+@use './light' as light;
+
+:root {
+  @include base.palette;
+
+  @media (prefers-color-scheme: dark) {
+    @include dark.tokens;
+  }
+
+  @media (prefers-color-scheme: light) {
+    @include light.tokens;
+  }
+}
