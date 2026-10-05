@@ -11,6 +11,7 @@ import type {
   ExpandedStatusShape,
   StatusShape,
 } from '@/flavours/glitch/models/status';
+import { useAppSelector } from '@/flavours/glitch/store';
 
 import { Button } from '../button';
 import { EmojiHTML } from '../emoji/html';
@@ -59,6 +60,9 @@ export const StatusContent: React.FC<
 
   const htmlHandlers = useHandlersForStatus(status);
 
+  const zoomEmojisOnHover = useAppSelector(
+    (state) => state.local_settings.get('zoom_emojis_on_hover') as boolean,
+  );
   const isCollapsed = !!onReadMore && collapsible && collapsed;
 
   const style = {
@@ -74,6 +78,7 @@ export const StatusContent: React.FC<
           className,
           classes.root,
           isCollapsed && classes.collapsed,
+          zoomEmojisOnHover && 'status__content--zoom-emojis-on-hover',
         )}
         ref={onRef}
         style={style}
