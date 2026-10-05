@@ -115,6 +115,15 @@ export const StatusMeta: React.FC<{
             />
           </Link>
         </li>
+        <li>
+          <Link to={`${baseStatusLink}/reactions`}>
+            <FormattedMessage
+              id='status.reactions'
+              defaultMessage='{count, plural, one {reaction} other {reactions}}'
+              values={{ count: status.reactions_count ?? 0 }}
+            />
+          </Link>
+        </li>
       </ul>
     </div>
   );
