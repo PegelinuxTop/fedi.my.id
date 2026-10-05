@@ -17,10 +17,10 @@ import {
   dismissNotificationRequests,
 } from 'mastodon/actions/notification_requests';
 import { CheckBox } from 'mastodon/components/check_box';
+import { Dropdown } from 'mastodon/components/dropdown_menu';
 import { Column } from '@/mastodon/components/column';
 import { Icon } from 'mastodon/components/icon';
 import ScrollableList from 'mastodon/components/scrollable_list';
-import { Dropdown } from 'mastodon/components/dropdown_menu';
 
 import { NotificationRequest } from './components/notification_request';
 import { ColumnHeader, ColumnHeaderButton } from '@/mastodon/components/column_header';
