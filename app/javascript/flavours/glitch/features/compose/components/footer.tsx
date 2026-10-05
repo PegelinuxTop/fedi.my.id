@@ -12,6 +12,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { addPoll, uploadCompose } from '@/flavours/glitch/actions/compose';
+import { openModal } from '@/flavours/glitch/actions/modal';
 import { Button, IconButton } from '@/flavours/glitch/components/button';
 import type { OnEmojiPick } from '@/flavours/glitch/components/emoji/picker';
 import { EmojiPickerButton } from '@/flavours/glitch/components/emoji/picker';
@@ -20,6 +21,7 @@ import {
   useAppDispatch,
   useAppSelector,
 } from '@/flavours/glitch/store';
+import GifBoxIcon from '@/material-icons/400-24px/gif_box.svg?react';
 
 import classes from '../styles.module.scss';
 
@@ -49,6 +51,13 @@ export const ComposeFooter: React.FC<{ onEmojiPick: OnEmojiPick }> = ({
     dispatch(addPoll());
   }, [dispatch]);
 
+  const gifEnabled = useAppSelector(
+    (state) => state.server.server.item?.configuration.gif_search.enabled,
+  );
+  const handleGif = useCallback(() => {
+    dispatch(openModal({ modalType: 'GIF', modalProps: { noEsc: true } }));
+  }, [dispatch]);
+
   let publishText = (
     <FormattedMessage id='compose.publish' defaultMessage='Publish' />
   );
@@ -63,6 +72,15 @@ export const ComposeFooter: React.FC<{ onEmojiPick: OnEmojiPick }> = ({
   return (
     <footer className={classes.footer}>
       <ComposeUploadButton disabled={hasQuote} />
+
+      {gifEnabled && (
+        <IconButton size='sm' icon={GifBoxIcon} onClick={handleGif}>
+          <FormattedMessage
+            id='compose.attach.gif'
+            defaultMessage='Upload GIF'
+          />
+        </IconButton>
+      )}
 
       <EmojiPickerButton onPick={onEmojiPick} />
 
