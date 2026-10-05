@@ -1,17 +1,30 @@
 name: Build nightly container image
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 2 * * *' # run at 2 AM UTC
+  # Every push to dev rebuilds the image, replacing the old nightly cron: the
+  # schedule read this file from the default branch (main), which still carried
+  # glitch-soc's `github.repository == 'glitch-soc/mastodon'` guard, so every
+  # scheduled run was skipped.
+  push:
+    branches: [dev]
+    # Docs-only commits do not change the image.
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'LICENSE'
 
 permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   compute-suffix:
     runs-on: ubuntu-26.04
-    if: github.repository == 'glitch-soc/mastodon'
+    # if: github.repository == 'glitch-soc/mastodon'
     steps:
       - id: version_vars
         env:
@@ -26,18 +39,18 @@ jobs:
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: Dockerfile
-      cache: false
+      cache: true
       push_to_images: |
-        ghcr.io/${{ github.repository_owner }}/mastodon
+        ghcr.io/pegelinuxtop/fedimyid-mastodon
       version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
       labels: |
         org.opencontainers.image.description=Nightly build image used for testing purposes
       flavor: |
-        latest=auto
+        latest=true
       tags: |
         type=raw,value=edge
         type=raw,value=nightly
-        type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
+        type=sha,format=short
     secrets: inherit
 
   build-image-streaming:
@@ -45,16 +58,16 @@ jobs:
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: streaming/Dockerfile
-      cache: false
+      cache: true
       push_to_images: |
-        ghcr.io/${{ github.repository_owner }}/mastodon-streaming
+        ghcr.io/pegelinuxtop/fedimyid-mastodon-streaming
       version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
       labels: |
         org.opencontainers.image.description=Nightly build image used for testing purposes
       flavor: |
-        latest=auto
+        latest=true
       tags: |
         type=raw,value=edge
         type=raw,value=nightly
-        type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
+        type=sha,format=short
     secrets: inherit
