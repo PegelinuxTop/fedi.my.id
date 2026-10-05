@@ -228,6 +228,7 @@ class MediaGallery extends PureComponent {
     autoplay: PropTypes.bool,
     onToggleVisibility: PropTypes.func,
     matchedFilters: PropTypes.arrayOf(PropTypes.string),
+    showSpoilerButton: PropTypes.bool,
   };
 
   state = {
