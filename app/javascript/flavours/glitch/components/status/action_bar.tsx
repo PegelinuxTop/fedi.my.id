@@ -6,12 +6,15 @@ import classNames from 'classnames';
 
 import { DotsThreeIcon, ShareNetworkIcon } from '@phosphor-icons/react';
 
-import { statusInteraction } from '@/flavours/glitch/actions/interactions';
+import {
+  addReaction,
+  statusInteraction,
+} from '@/flavours/glitch/actions/interactions';
 import { fetchStatus } from '@/flavours/glitch/actions/statuses';
 import { useCurrentAccountId } from '@/flavours/glitch/hooks/useAccountId';
 import { useDismissible } from '@/flavours/glitch/hooks/useDismissible';
 import { useAccountStatus } from '@/flavours/glitch/hooks/useStatus';
-import { quickBoosting } from '@/flavours/glitch/initial_state';
+import { maxReactions, quickBoosting } from '@/flavours/glitch/initial_state';
 import type {
   AccountStatusShape,
   StatusShape,
@@ -23,6 +26,8 @@ import {
 
 import { AnimatedNumber } from '../animated_number';
 import { Button, IconButton, ToggleButton, ToggleIconButton } from '../button';
+import type { OnEmojiPick } from '../emoji/picker';
+import { EmojiPickerButton, emojiToString } from '../emoji/picker';
 import { Icon } from '../icon';
 import {
   Menu,
@@ -107,12 +112,29 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
     [],
   );
 
+  const handleEmojiPick = useCallback<OnEmojiPick>(
+    (emoji) => {
+      dispatch(
+        addReaction(
+          statusId,
+          emojiToString(emoji).replaceAll(':', ''),
+          'imageUrl' in emoji ? emoji.imageUrl : undefined,
+        ),
+      );
+    },
+    [dispatch, statusId],
+  );
+
   if (!status) {
     return null;
   }
 
   const isPublic =
     status.visibility === 'public' || status.visibility === 'unlisted';
+  const canReact =
+    !!currentAccountId &&
+    (status.reactions ?? []).filter((reaction) => reaction.me).length <
+      maxReactions;
 
   return (
     <div className={classes.actions}>
@@ -146,6 +168,12 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       >
         {withCounters && <AnimatedNumber value={like.counter ?? 0} />}
       </ToggleButton>
+
+      <EmojiPickerButton
+        onPick={handleEmojiPick}
+        disabled={!canReact}
+        className={classes.actionsButtonGap}
+      />
 
       {isPublic && (
         <IconButton
