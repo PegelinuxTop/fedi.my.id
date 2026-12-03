@@ -28,9 +28,9 @@ permissions:
 # The two-step process is adapted form:
 # https://docs.docker.com/build/ci/github-actions/multi-platform/#distribute-build-across-multiple-runners
 jobs:
-  # Build each (amd64 and arm64) image separately
+  # Build the amd64 image
   build-image:
-    runs-on: ubuntu-${{ matrix.RUNNER_VERSION }}${{ matrix.SUFFIX }}
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
