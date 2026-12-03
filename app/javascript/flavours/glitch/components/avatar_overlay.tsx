@@ -61,7 +61,7 @@ export const AvatarOverlay: React.FC<Props> = ({
   } else if (emoji) {
     const code = isUnicodeEmoji(emoji.name) ? emoji.name : `:${emoji.name}:`;
     let custom;
-    if (emoji.url) {
+    if (emoji.url && emoji.static_url) {
       custom = {
         [emoji.name]: {
           shortcode: emoji.name,

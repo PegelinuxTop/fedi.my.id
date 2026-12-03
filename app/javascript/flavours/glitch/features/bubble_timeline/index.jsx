@@ -8,9 +8,7 @@ import { Helmet } from '@unhead/react/helmet';
 import { connect } from 'react-redux';
 
 import { injectIntl } from '@/flavours/glitch/components/intl';
-import BubbleChartIcon from '@/material-icons/400-24px/bubble_chart.svg?react';
 import { Column } from '@/flavours/glitch/components/column';
-import { ColumnHeader as LegacyColumnHeader } from '@/flavours/glitch/components/column/header';
 import { DismissableBanner } from 'flavours/glitch/components/dismissable_banner';
 import { identityContextPropShape, withIdentity } from 'flavours/glitch/identity_context';
 import { domain, bubbleLiveFeedAccess } from 'flavours/glitch/initial_state';
@@ -21,8 +19,6 @@ import { connectBubbleStream } from '../../actions/streaming';
 import { expandBubbleTimeline } from '../../actions/timelines';
 import StatusListContainer from '../ui/containers/status_list_container';
 
-import ColumnSettingsContainer from './containers/column_settings_container';
-import { isRedesignEnabled } from '@/flavours/glitch/utils/environment';
 import { ColumnHeader, ColumnSettingsMenu } from '@/flavours/glitch/components/column_header';
 import { FeedColumnSettings } from './components/feed_column_settings';
 import { MultiColumnMenuItems } from '@/flavours/glitch/components/column_header/multicolumn_settings';
@@ -137,45 +133,27 @@ class BubbleTimeline extends PureComponent {
       />
     );
 
-    const title = intl.formatMessage(isRedesignEnabled() ? messages.title_redesign : messages.title)
+    const title = intl.formatMessage(messages.title_redesign);
 
     return (
       <Column bindToDocument={!multiColumn} label={title}>
-        {isRedesignEnabled() ? (
-          <ColumnHeader
-            title={title}
-            withUnreadMarker={hasUnread}
-            extraButtons={
-              <ColumnSettingsMenu
-                labelPrefix={title}
-              >
-                <FeedColumnSettings columnId={columnId} />
-                {multiColumn && (
-                  <MultiColumnMenuItems
-                    withDivider
-                    pinned={pinned}
-                    onPin={this.handlePin}
-                    onMove={this.handleMove}
-                  />
-                )}
-              </ColumnSettingsMenu>
-            }
-          />
-        ) : (
-          <LegacyColumnHeader
-            icon='bubble'
-            iconComponent={BubbleChartIcon}
-            active={hasUnread}
-            title={title}
-            onPin={this.handlePin}
-            onMove={this.handleMove}
-            pinned={pinned}
-            multiColumn={multiColumn}
-            scrollTopOnClick
-          >
-            <ColumnSettingsContainer columnId={columnId} />
-          </LegacyColumnHeader>
-        )}
+        <ColumnHeader
+          title={title}
+          withUnreadMarker={hasUnread}
+          extraButtons={
+            <ColumnSettingsMenu labelPrefix={title}>
+              <FeedColumnSettings columnId={columnId} />
+              {multiColumn && (
+                <MultiColumnMenuItems
+                  withDivider
+                  pinned={pinned}
+                  onPin={this.handlePin}
+                  onMove={this.handleMove}
+                />
+              )}
+            </ColumnSettingsMenu>
+          }
+        />
 
         <StatusListContainer
           prepend={<DismissableBanner id='bubble_timeline'><FormattedMessage id='dismissable_banner.bubble_timeline' defaultMessage='These are the most recent public posts from people on the fediverse whose accounts are on other servers selected by {domain}.' values={{ domain }} /></DismissableBanner>}

@@ -22,12 +22,14 @@ import type {
   ApiMentionJSON,
   ApiPreviewCardAuthorJSON,
   ApiPreviewCardJSON,
+  ApiStatusHistoryJSON,
   ApiStatusTranslationJSON,
   ApiTagJSON,
   StatusVisibility,
 } from '@/flavours/glitch/api_types/statuses';
 
 import type { AccountShapeFull } from './account';
+import type { StatusReaction } from './reaction';
 
 export type { StatusVisibility } from '@/flavours/glitch/api_types/statuses';
 
@@ -81,10 +83,15 @@ export interface StatusShape {
   favourites_count: number;
   quote_approval: ApiQuotePolicyJSON | null;
   quotes_count: number;
+  reactions?: StatusReaction[];
+  reactions_count?: number;
   reblogged: boolean;
   reblogs_count: number;
   replies_count: number;
   visibility: StatusVisibility;
+
+  // glitch-soc
+  local_only?: boolean;
 }
 export type AccountStatusShape = Omit<StatusShape, 'account'> & {
   account: AccountShapeFull;
@@ -158,4 +165,9 @@ export type FilterResult = Omit<ApiFilterResultJSON, 'filter'> & {
 
 export type StatusTranslation = Omit<ApiStatusTranslationJSON, 'poll'> & {
   isLoading: boolean;
+};
+
+export type StatusHistory = Omit<ApiStatusHistoryJSON, 'account'> & {
+  account: string;
+  original: boolean;
 };
