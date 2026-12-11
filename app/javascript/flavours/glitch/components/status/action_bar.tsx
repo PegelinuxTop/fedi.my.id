@@ -147,11 +147,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         {withCounters && <AnimatedNumber value={like.counter ?? 0} />}
       </ToggleButton>
 
-      <EmojiPickerButton
-        onPick={handleEmojiPick}
-        disabled={!canReact}
-        className={classes.actionsButtonGap}
-      />
+      <EmojiPickerButton onPick={handleEmojiPick} disabled={!canReact} />
 
       {isPublic && (
         <ShareIconButton
