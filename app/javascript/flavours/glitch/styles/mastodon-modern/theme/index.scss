@@ -1,6 +1,6 @@
-@use './_base' as base;
-@use './_dark' as dark;
-@use './_light' as light;
+@use './base' as base;
+@use './dark' as dark;
+@use './light' as light;
 
 :root {
   @include base.palette;
