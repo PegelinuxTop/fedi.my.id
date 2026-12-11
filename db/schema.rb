@@ -1327,6 +1327,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_145826) do
     t.index ["status_id"], name: "index_status_reactions_on_status_id"
   end
 
+  create_table "status_search_documents", primary_key: "status_id", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "account_domain"
+    t.text "searchable_text", default: "", null: false
+    t.string "tags", default: [], array: true
+    t.string "language"
+    t.integer "visibility", default: 0, null: false
+    t.boolean "indexable", default: false, null: false
+    t.string "properties", default: [], array: true
+    t.bigint "searchable_by", default: [], array: true
+    t.datetime "status_created_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_status_search_documents_on_account_id"
+    t.index ["searchable_by"], name: "index_status_search_documents_on_searchable_by", using: :gin
+    t.index ["status_created_at"], name: "index_status_search_documents_on_status_created_at"
+    t.index ["tags"], name: "index_status_search_documents_on_tags", using: :gin
+  end
+
   create_table "status_stats", force: :cascade do |t|
     t.datetime "created_at", precision: nil, null: false
     t.bigint "favourites_count", default: 0, null: false
