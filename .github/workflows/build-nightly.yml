@@ -7,6 +7,11 @@ on:
   # scheduled run was skipped.
   push:
     branches: [dev]
+    # Docs-only commits do not change the image.
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'LICENSE'
 
 permissions:
   contents: read
@@ -34,7 +39,7 @@ jobs:
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: Dockerfile
-      cache: false
+      cache: true
       push_to_images: |
         ghcr.io/pegelinuxtop/fedimyid-mastodon
       version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
@@ -53,7 +58,7 @@ jobs:
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: streaming/Dockerfile
-      cache: false
+      cache: true
       push_to_images: |
         ghcr.io/pegelinuxtop/fedimyid-mastodon-streaming
       version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
