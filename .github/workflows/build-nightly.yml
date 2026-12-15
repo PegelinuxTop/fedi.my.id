@@ -1,12 +1,20 @@
 name: Build nightly container image
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 2 * * *' # run at 2 AM UTC
+  # Every push to dev rebuilds the image, replacing the old nightly cron: the
+  # schedule read this file from the default branch (main), which still carried
+  # glitch-soc's `github.repository == 'glitch-soc/mastodon'` guard, so every
+  # scheduled run was skipped.
+  push:
+    branches: [dev]
 
 permissions:
   contents: read
   packages: write
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   compute-suffix:
@@ -37,7 +45,7 @@ jobs:
       tags: |
         type=raw,value=edge
         type=raw,value=nightly
-        type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
+        type=sha,format=short
     secrets: inherit
 
   build-image-streaming:
@@ -56,5 +64,5 @@ jobs:
       tags: |
         type=raw,value=edge
         type=raw,value=nightly
-        type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
+        type=sha,format=short
     secrets: inherit
