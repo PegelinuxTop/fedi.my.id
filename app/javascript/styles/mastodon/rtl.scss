@@ -19,8 +19,7 @@ html.rtl {
     direction: rtl;
   }
 
-  .dismissable-banner,
-  .warning-banner {
+  .dismissable-banner {
     &__action {
       float: left;
     }
