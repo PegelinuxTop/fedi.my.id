@@ -20,7 +20,7 @@ import { Icon }  from 'flavours/glitch/components/icon';
 import { injectIntl } from '@/flavours/glitch/components/intl';
 import { Hotkeys } from 'flavours/glitch/components/hotkeys';
 import { Status } from 'flavours/glitch/components/status';
-import { me } from 'mastodon/initial_state';
+import { me } from 'flavours/glitch/initial_state';
 import { WithRouterPropTypes } from 'flavours/glitch/utils/react_router';
 
 import FollowRequestContainer from '../containers/follow_request_container';
@@ -28,7 +28,7 @@ import FollowRequestContainer from '../containers/follow_request_container';
 import { ModerationWarning } from './moderation_warning';
 import { RelationshipsSeveranceEvent } from './relationships_severance_event';
 import Report from './report';
-import { StatusBoostIcon, StatusLikeIcon, StatusQuoteIcon } from '@/mastodon/components/status/icons';
+import { StatusBoostIcon, StatusLikeIcon, StatusQuoteIcon } from '@/flavours/glitch/components/status/icons';
 
 const messages = defineMessages({
   like: { id: 'notification.like', defaultMessage: '{name} liked your post' },
